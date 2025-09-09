@@ -1,0 +1,14 @@
+name: Firebase CI Token
+
+on:
+  workflow_dispatch:
+
+jobs:
+  token:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Get Firebase Token
+        run: firebase login:ci
